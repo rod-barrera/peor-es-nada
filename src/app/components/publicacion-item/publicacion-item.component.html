@@ -1,0 +1,22 @@
+<ion-item>
+  <ion-thumbnail slot="start" *ngIf="publicacion.imagenWebPath">
+    <ion-img [src]="publicacion.imagenWebPath"></ion-img>
+  </ion-thumbnail>
+
+  <ion-label>
+    <h2>{{ publicacion.titulo }}</h2>
+    <p>{{ publicacion.descripcion }}</p>
+  </ion-label>
+
+  <ion-note slot="end" class="ion-text-end" style="margin-right: 8px;">
+    {{ publicacion.fecha | date:'yyyy-MM-dd' }}
+  </ion-note>
+
+  <ion-button
+    slot="end"
+    fill="clear"
+    color="danger"
+    (click)="onBorrar()">
+    <ion-icon name="trash-outline"></ion-icon>
+  </ion-button>
+</ion-item>

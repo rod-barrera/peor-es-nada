@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #pubForm="ngForm" (ngSubmit)="onSubmit(pubForm)">
+
+    <ion-item>
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input
+        name="titulo"
+        [(ngModel)]="titulo"
+        required
+        minlength="5"
+        #tituloCtrl="ngModel"
+        (ionFocus)="onTituloFocus()"
+        (ionBlur)="onTituloBlur()">
+      </ion-input>
+    </ion-item>
+    <ion-text
+      color="danger"
+      *ngIf="
+        tituloCtrl.invalid &&
+        tituloCtrl.touched &&
+        !tituloEnFoco
+      ">
+      <p *ngIf="tituloCtrl.errors?.['required']">
+        El título es obligatorio.
+      </p>
+      <p *ngIf="tituloCtrl.errors?.['minlength']">
+        El título debe tener al menos 5 caracteres.
+      </p>
+    </ion-text>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea
+        name="descripcion"
+        [(ngModel)]="descripcion"
+        required
+        minlength="20"
+        #descripcionCtrl="ngModel"
+        (ionFocus)="onDescripcionFocus()"
+        (ionBlur)="onDescripcionBlur()">
+      </ion-textarea>
+    </ion-item>
+    <ion-text
+      color="danger"
+      *ngIf="
+        descripcionCtrl.invalid &&
+        descripcionCtrl.touched &&
+        !descripcionEnFoco
+      ">
+      <p *ngIf="descripcionCtrl.errors?.['required']">
+        La descripción es obligatoria.
+      </p>
+      <p *ngIf="descripcionCtrl.errors?.['minlength']">
+        La descripción debe tener al menos 20 caracteres.
+      </p>
+    </ion-text>
+
+    <ion-item lines="none" class="ion-margin-top">
+      <ion-button expand="block" type="button" (click)="tomarFoto()">
+        📷 Tomar fotografía
+      </ion-button>
+    </ion-item>
+
+    <div class="preview-container ion-margin" *ngIf="imagenWebPath">
+      <ion-img class="preview-image" [src]="imagenWebPath"></ion-img>
+    </div>
+
+    <ion-text color="danger" *ngIf="mensajeError">
+      <p>{{ mensajeError }}</p>
+    </ion-text>
+
+    <ion-button
+      class="ion-margin-top"
+      expand="block"
+      type="submit"
+      [disabled]="pubForm.invalid || !imagenWebPath">
+      Guardar
+    </ion-button>
+  </form>
+</ion-content>
